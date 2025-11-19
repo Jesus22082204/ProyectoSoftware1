@@ -1,0 +1,47 @@
+{% extends 'index.html' %}
+{% block title %} Marcas {% endblock title %}
+{% block main %}
+    <h2 class="title">Marcas de producto</h2>
+    <nav class="nav">
+        <a href="{% url 'core:products:brand-create' %}" class="button">
+            <i class="bi bi-plus"></i>
+            <span>Nueva marca</span>
+        </a>
+    </nav>
+
+    {% if brands %}
+
+        <div class="scroll card--base">
+            <div class="table">
+                <div class="table__header">
+                    <div class="table__row">
+                        <div class="table__cell table__cell--sm">#</div>
+                        <div class="table__cell">Nombre</div>
+                        <div class="table__cell table__cell--sm">Productos</div>
+                        <div class="table__cell">Acciones</div>
+                    </div>
+                </div>
+                <div class="table__body">
+                    {% for brand in brands %}
+                        <div class="table__row">
+                            <div class="table__cell table__cell--sm">{{ forloop.counter }}</div>
+                            <div class="table__cell">{{ brand.name }}</div>
+                            <div class="table__cell table__cell--sm">{{ brand.count }}</div>
+                            <div class="table__cell">
+                                <div class="actions">
+                                    <a href="{% url 'core:products:brand-update' brand.pk %}" class="action">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <p class="alerts alerts--404">No hay marcas registradas</p>
+    {% endif %}
+
+{% endblock main %}

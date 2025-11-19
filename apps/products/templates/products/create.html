@@ -1,0 +1,117 @@
+{% extends 'index.html' %}
+{% block title %} Crear producto{% endblock %}
+{% block main %}
+    <div class="nav">
+        <a href="{% url 'core:products:list' %}" class="button">
+            <i class="bi bi-arrow-left"></i>
+            <span>Regresar</span>
+        </a>
+    </div>
+    <div class="form__container form__container-lg">
+        <div class="form__header">
+            <h1 class="form__title">{% if is_updated %}Actualización{% else %}Creación{% endif %} de producto</h1>
+            <p class="form__subtitle">
+                Para {% if is_updated %}actualizar{% else %}crear{% endif %} un producto, por favor llenar los campos requeridos.
+            </p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form__group">
+                <label class="form__label" for="id_name" data-required="True">Nombre del producto</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <p class="error__text">{{ form.name.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form__group form__group--grid">
+                <div>
+                    <label class="form__label" for="id_category">Categoría</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}
+                        <p class="error__text">{{ form.category.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <label class="form__label" for="id_brand">Marca</label>
+                    {{ form.brand }}
+                    {% if form.brand.errors %}
+                        <p class="error__text">{{ form.brand.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form__group form__group--grid">
+                <div>
+                    <label class="form__label" for="id_cost" data-required="True">Precio compra</label>
+                    {{ form.price }}
+                    {% if form.cost.errors %}
+                        <p class="error__text">{{ form.cost.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <label class="form__label" for="id_price" data-required="True">Precio venta</label>
+                    {{ form.price_sale }}
+                    {% if form.price.errors %}
+                        <p class="error__text">{{ form.price.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="form__group form__group--grid">
+                <div>
+                    <label class="form__label" for="id_stock" data-required="True">Stock</label>
+                    {{ form.stock }}
+                    {% if form.stock.errors %}
+                        <p class="error__text">{{ form.stock.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                <div>
+                    <label class="form__label" for="id_stock_min" data-required="True">Stock mínimo</label>
+                    {{ form.stock_min }}
+                    {% if form.stock_min.errors %}
+                        <p class="error__text">{{ form.stock_min.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form__group">
+                <label class="form__label" for="id_unit" data-required="True">Unidad de medida</label>
+                {{ form.unit }}
+                {% if form.unit.errors %}
+                    <p class="error__text">{{ form.unit.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form__group">
+                <label class="form__label" for="id_expiration_date">Fecha de expiración del producto</label>
+                {{ form.expiration_date }}
+                {% if form.expiration_date.errors %}
+                    <p class="error__text">{{ form.expiration_date.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form__group">
+                <label class="form__label" for="id_image">Imagen del producto</label>
+                <input type="file" name="image" id="id_image" accept="image/jpeg, image/png, image/webp">
+                {% if form.image.errors %}
+                    <p class="error__text">{{ form.image.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form__group">
+                <label class="form__label" for="id_description">Descripción del producto</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <p class="error__text">{{ form.description.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form__group">
+                <button type="submit" class="button button--fw">
+                    {% if is_updated %}Actualizar{% else %}Crear{% endif %} producto
+                </button>
+            </div>
+        </form>
+    </div>
+{% endblock main %}
